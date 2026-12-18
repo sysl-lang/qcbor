@@ -446,7 +446,7 @@ struct Decoder
         self.bytes_by(lk_int, label, no_label())
 
     private bytes_by(self, lk: int, ln: long, lb: []const u8) -> Result[[]const u8, Error]
-        var p: *u8 = null
+        var p: *const u8 = null
         var n: usize = 0
 
         str_result(c.get_bytes(self.handle, lk, ln, as_ptr(lb), lb.len, &p, &n), p, n)
@@ -460,7 +460,7 @@ struct Decoder
         self.text_by(lk_int, label, no_label())
 
     private text_by(self, lk: int, ln: long, lb: []const u8) -> Result[[]const u8, Error]
-        var p: *u8 = null
+        var p: *const u8 = null
         var n: usize = 0
 
         str_result(c.get_text(self.handle, lk, ln, as_ptr(lb), lb.len, &p, &n), p, n)
@@ -642,7 +642,7 @@ struct Decoder
     // differ in nothing else -- they take the same arguments and answer the same shape.
     private tagged_str(self, which: int, lk: int, ln: long, lb: []const u8,
                        tags: TagRequirement) -> Result[[]const u8, Error]
-        var p: *u8 = null
+        var p: *const u8 = null
         var n: usize = 0
 
         val req = tags.code()
@@ -661,7 +661,7 @@ struct Decoder
 
     private bignum_by(self, lk: int, ln: long, lb: []const u8,
                       tags: TagRequirement) -> Result[Bignum, Error]
-        var p: *u8 = null
+        var p: *const u8 = null
         var n: usize = 0
         var negative: int = 0
 
@@ -686,7 +686,7 @@ struct Decoder
         self.mime_by(lk_int, label, no_label(), tags)
 
     private mime_by(self, lk: int, ln: long, lb: []const u8, tags: TagRequirement) -> Result[MimeMessage, Error]
-        var p: *u8 = null
+        var p: *const u8 = null
         var n: usize = 0
         var binary: int = 0
 
@@ -762,7 +762,7 @@ struct Decoder
 
     private big_mantissa(self, lk: int, ln: long, lb: []const u8, scratch: []u8, tags: TagRequirement,
                          decimal: bool) -> Result[BigMantissa, Error]
-        var p: *u8 = null
+        var p: *const u8 = null
         var n: usize = 0
         var negative: int = 0
         var exponent: long = 0
@@ -824,7 +824,7 @@ struct Decoder
         self.nested_bytes(lk_int, label, no_label(), false)
 
     private nested_bytes(self, lk: int, ln: long, lb: []const u8, map: bool) -> Result[[]const u8, Error]
-        var p: *u8 = null
+        var p: *const u8 = null
         var n: usize = 0
 
         var err: int = 0
@@ -850,7 +850,7 @@ struct Decoder
 
     private bstr_by(self, lk: int, ln: long, lb: []const u8,
                     tags: TagRequirement) -> Result[[]const u8, Error]
-        var p: *u8 = null
+        var p: *const u8 = null
         var n: usize = 0
 
         str_result(c.enter_bstr_wrapped(self.handle, lk, ln, as_ptr(lb), lb.len, tags.code(),

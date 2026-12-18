@@ -186,7 +186,7 @@ private[qcbor] result[T](err: int, value: T) -> Result[T, Error] =
 
 private[qcbor] unit_result(err: int) -> Result[unit, Error] = if err == 0 then Ok(()) else Err(Error(err))
 
-private[qcbor] str_result(err: int, p: *u8, n: usize) -> Result[[]const u8, Error] =
+private[qcbor] str_result(err: int, p: *const u8, n: usize) -> Result[[]const u8, Error] =
     if err != 0 then Err(Error(err))
     elif p == null then Ok([])
     else Ok(p[0..<n])
