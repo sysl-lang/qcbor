@@ -275,7 +275,7 @@ c const
 // Errors
 // ==================================================================================================
 
-extern "sysl_qcbor_error_message" error_message(err: int) -> *u8
+extern "sysl_qcbor_error_message" error_message(err: int) -> *const u8
 extern "sysl_qcbor_error_is_not_well_formed" error_is_not_well_formed(err: int) -> int
 extern "sysl_qcbor_error_is_unrecoverable" error_is_unrecoverable(err: int) -> int
 

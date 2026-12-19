@@ -368,7 +368,7 @@ private[qcbor] flag(b: bool) -> int = if b then 1 else 0
 // The fallback keeps the signature honest for text that only ever comes from QCBOR's own static
 // tables: a message that will not decode says the same thing to a caller as no message at all, and a
 // `Result` here would make every caller handle a case that cannot arise from this library.
-private from_cstring_or(p: *u8, fallback: string) -> string
+private from_cstring_or(p: *const u8, fallback: string) -> string
     if p == null then
         fallback
     else
